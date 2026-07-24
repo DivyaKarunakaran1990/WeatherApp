@@ -9,9 +9,12 @@ import Foundation
 
 class WeatherAPIService {
 
-    func fetchWeather() async throws -> WeatherResponse {
+    func fetchWeather(city: String) async throws -> WeatherResponse {
+        
+        let apiKey = Config.weatherAPIKey
 
-        guard let url = URL(string: "https://api.open-meteo.com/v1/forecast?latitude=-41.2865&longitude=174.7762&current_weather=true") else {
+
+        guard let url = URL(string: "https://api.openweathermap.org/data/2.5/weather?q=\(city)&appid=\(apiKey)&units=metric") else {
             throw URLError(.badURL)
         }
 
@@ -26,3 +29,4 @@ class WeatherAPIService {
 
 
 //https://api.openweathermap.org/data/2.5/weather?q=Wellington,NZ&appid=YOUR_KEY&units=metric
+    //https://api.open-meteo.com/v1/forecast?latitude=-41.2865&longitude=174.7762&current_weather=true

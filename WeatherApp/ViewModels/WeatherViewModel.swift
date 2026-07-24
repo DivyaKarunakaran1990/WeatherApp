@@ -15,15 +15,15 @@ class WeatherViewModel {
     private let service = WeatherAPIService()
 
 
-    func loadWeather() async {
+    func searchWeather(city: String) async {
 
         do {
 
-            weather = try await service.fetchWeather()
+            weather = try await service.fetchWeather(city: city)
 
         } catch {
 
-            print("Error:", error)
+            print(error)
 
         }
     }

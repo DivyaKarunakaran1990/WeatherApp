@@ -9,21 +9,31 @@ import Foundation
 
 struct WeatherResponse: Codable {
 
-    let latitude: Double
-    let longitude: Double
-    let currentWeather: CurrentWeather
-    
-    enum CodingKeys: String, CodingKey {
-           case latitude
-           case longitude
-           case currentWeather = "current_weather"
-       }
+    let name: String
+    let main: MainWeather
+    let wind: Wind
+    let weather: [Weather]
 
 }
 
-struct CurrentWeather: Codable {
 
-    let temperature: Double
-    let windspeed: Double
+struct MainWeather: Codable {
+
+    let temp: Double
+    let humidity: Int
+
+}
+
+
+struct Wind: Codable {
+
+    let speed: Double
+
+}
+
+
+struct Weather: Codable {
+
+    let description: String
 
 }
